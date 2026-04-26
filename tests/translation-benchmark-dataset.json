@@ -1,0 +1,242 @@
+[
+  {
+    "id": "paper_abstract_edge_agent",
+    "domain": "paper",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["DR-Venus-4B"],
+    "text": "DR-Venus-4B is a 4-billion-parameter deep research agent trained entirely on open data. It combines agentic supervised fine-tuning with reinforcement learning to improve long-horizon task reliability while keeping edge-scale deployment practical."
+  },
+  {
+    "id": "numbered_key_insights",
+    "domain": "paper",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["DR-Venus", "4B", "Pass@K"],
+    "text": "Key insights:\n\n1. We explore how to build strong edge-scale deep research agents under limited open-data settings.\n2. We introduce DR-Venus, a 4B model trained on roughly 10K open-data.\n3. Pass@K analysis suggests that small research agents have a surprisingly high capability ceiling."
+  },
+  {
+    "id": "release_notes_bullets",
+    "domain": "software",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["v0.8.2", "OAuth", "HTTP 429"],
+    "text": "Release notes for v0.8.2:\n\n- Added OAuth refresh-token rotation.\n- Fixed a retry loop that triggered HTTP 429 under burst traffic.\n- Improved dashboard loading time by 34% on cold starts."
+  },
+  {
+    "id": "markdown_table_model_cost",
+    "domain": "software",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["qwen3.5-flash", "qwen-mt-flash", "$0.029", "$0.101"],
+    "text": "| Model | Input price | Output price |\n| --- | ---: | ---: |\n| qwen3.5-flash | $0.029 / 1M tokens | $0.287 / 1M tokens |\n| qwen-mt-flash | $0.101 / 1M tokens | $0.280 / 1M tokens |"
+  },
+  {
+    "id": "code_block_cli",
+    "domain": "developer",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["npm run build", "BETTER_TRANSLATOR_DEBUG=1", "localhost", "5173"],
+    "text": "Run the local preview with debugging enabled:\n\n```bash\nBETTER_TRANSLATOR_DEBUG=1 npm run build\nnpm run preview -- --host localhost --port 5173\n```\n\nThe preview server should print a localhost URL before the extension is reloaded."
+  },
+  {
+    "id": "json_api_response",
+    "domain": "developer",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["request_id", "retry_after_ms", "429"],
+    "text": "The API may return a retryable error:\n\n```json\n{\n  \"error\": \"rate_limited\",\n  \"status\": 429,\n  \"retry_after_ms\": 1200,\n  \"request_id\": \"req_7fb12\"\n}\n```\n\nClients should retry after the suggested delay."
+  },
+  {
+    "id": "ui_labels_popup",
+    "domain": "ui",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["DeepSeek", "Qwen-MT", "Custom OpenAI-compatible"],
+    "text": "Popup labels:\n\nProvider: DeepSeek\nTarget language: Simplified Chinese\nAction: Translate selected text\nFallback provider: Qwen-MT\nAdvanced option: Custom OpenAI-compatible endpoint"
+  },
+  {
+    "id": "provider_error_message",
+    "domain": "support",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["401", "API Key", "Settings"],
+    "text": "Translation failed because the provider returned 401 Unauthorized. Check the API Key in Settings, save the provider configuration, and try the translation again."
+  },
+  {
+    "id": "privacy_notice",
+    "domain": "legal",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["BYOK", "Chrome", "API"],
+    "text": "This extension follows a BYOK model. Your API key is stored locally in Chrome extension storage and is sent only to the provider you configure for translation requests."
+  },
+  {
+    "id": "terms_short_clause",
+    "domain": "legal",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["Section 4.2", "30 days", "SLA"],
+    "text": "Section 4.2: Either party may terminate the service with 30 days' written notice. Termination does not waive any payment obligations incurred before the effective termination date or any SLA credits already approved."
+  },
+  {
+    "id": "customer_email",
+    "domain": "business",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["Q3", "Monday", "APAC"],
+    "text": "Hi Maya,\n\nCould you send the Q3 renewal forecast before Monday? The APAC team wants to review expected seat expansion and potential churn before the regional planning meeting.\n\nThanks,\nLeo"
+  },
+  {
+    "id": "incident_update",
+    "domain": "operations",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["09:42 UTC", "us-east-1", "p95"],
+    "text": "Incident update: At 09:42 UTC, elevated p95 latency was detected in us-east-1. Read traffic has been shifted to the secondary cluster, and write throughput is recovering gradually."
+  },
+  {
+    "id": "readme_install_steps",
+    "domain": "developer",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["chrome://extensions", "Developer mode", "manifest.json"],
+    "text": "Installation steps:\n\n1. Open chrome://extensions.\n2. Enable Developer mode.\n3. Click Load unpacked and select the folder containing manifest.json.\n4. Open the options page and configure your provider key."
+  },
+  {
+    "id": "finance_commentary",
+    "domain": "finance",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["CPI", "25 bps", "NASDAQ"],
+    "text": "Markets opened higher after CPI came in below expectations. Traders now expect the central bank to cut rates by 25 bps in the next meeting, while NASDAQ futures remain sensitive to earnings guidance."
+  },
+  {
+    "id": "medical_research_abstract",
+    "domain": "research",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["Phase II", "95% CI", "n=184"],
+    "text": "In a Phase II randomized trial with n=184 participants, the treatment group showed a modest reduction in symptom severity compared with placebo. The confidence interval was wide (95% CI, -0.41 to -0.03), and larger studies are needed."
+  },
+  {
+    "id": "game_patch_notes",
+    "domain": "gaming",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["Arc Blade", "PvP", "12%"],
+    "text": "Patch 1.14 balance changes:\n\n- Arc Blade damage reduced by 12% in PvP.\n- Boss health in Chapter 7 reduced on Normal difficulty.\n- Fixed an issue where controller vibration persisted after cutscenes."
+  },
+  {
+    "id": "travel_itinerary",
+    "domain": "travel",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["Kyoto Station", "08:15", "JR"],
+    "text": "Day 2 itinerary:\n\n08:15 Depart from Kyoto Station by JR train.\n10:00 Visit Fushimi Inari Shrine.\n13:30 Lunch near Nishiki Market.\n17:45 Return to the hotel and prepare for the evening reservation."
+  },
+  {
+    "id": "community_comment_links",
+    "domain": "community",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["https://github.com/example/repo", "SFT", "RL"],
+    "text": "Useful links:\n\nGitHub: https://github.com/example/repo\nSFT code: https://github.com/example/repo/tree/main/SFT\nRL code: https://github.com/example/repo/tree/main/RL\n\nThe README includes reproducibility notes and model checkpoints."
+  },
+  {
+    "id": "meeting_notes",
+    "domain": "business",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["Action items", "A/B", "Friday"],
+    "text": "Meeting notes:\n\nAction items:\n- Priya will prepare the A/B test readout by Friday.\n- Ken will validate the billing export with Finance.\n- The design team will send updated onboarding mockups for review."
+  },
+  {
+    "id": "latex_math_paragraph",
+    "domain": "academic",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["O(n log n)", "f(x)", "$x_i$"],
+    "text": "The algorithm runs in O(n log n) time after sorting the samples. We define f(x) as the weighted average of neighboring observations, where each $x_i$ contributes according to its inverse distance."
+  },
+  {
+    "id": "product_spec",
+    "domain": "product",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["Wi-Fi 7", "USB-C", "IP68", "4200 mAh"],
+    "text": "The device supports Wi-Fi 7, Bluetooth 5.4, dual eSIM, and USB-C fast charging. It includes an IP68-rated enclosure and a 4200 mAh battery designed for all-day field work."
+  },
+  {
+    "id": "troubleshooting_steps",
+    "domain": "support",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["Step 1", "Step 2", "Step 3", "VPN"],
+    "text": "Step 1: Confirm that the VPN is connected.\nStep 2: Refresh the provider configuration.\nStep 3: Run the connection test again and copy the error message if it still fails."
+  },
+  {
+    "id": "marketing_copy",
+    "domain": "marketing",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["Acme Translate", "Chrome"],
+    "text": "Acme Translate helps research teams turn dense papers, issue threads, and technical documentation into readable Chinese without leaving Chrome. Bring your own API key and keep control of your provider."
+  },
+  {
+    "id": "log_excerpt",
+    "domain": "developer",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["WARN", "timeoutMs=60000", "taskId=bt_42"],
+    "text": "[WARN] taskId=bt_42 provider=qwenMt timeoutMs=60000 retry=2 message=\"Provider request timed out before the translation completed\""
+  },
+  {
+    "id": "long_academic_paragraph",
+    "domain": "academic",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["retrieval-augmented generation", "benchmark"],
+    "text": "Retrieval-augmented generation can improve factuality by grounding model responses in external documents, but the quality of retrieval and the granularity of passages strongly affect downstream performance. A benchmark that isolates retrieval quality from generation quality is therefore useful for diagnosing system-level failures."
+  },
+  {
+    "id": "faq_list",
+    "domain": "support",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["FAQ", "Q:", "A:"],
+    "text": "FAQ\n\nQ: Does the extension upload my browsing history?\nA: No. It sends only the selected text to the provider you configure.\n\nQ: Can I switch providers later?\nA: Yes. Open Settings and choose another provider."
+  },
+  {
+    "id": "csv_like_rows",
+    "domain": "data",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["region,revenue,churn", "APAC", "EMEA"],
+    "text": "region,revenue,churn\nAPAC,$1.2M,3.4%\nEMEA,$980K,4.1%\nNA,$1.6M,2.8%\n\nThe CSV export is used by the quarterly planning dashboard."
+  },
+  {
+    "id": "mixed_language_terms",
+    "domain": "product",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["Prompt Cache", "边缘推理", "BYOK"],
+    "text": "The new Prompt Cache feature reduces repeated token usage for BYOK customers. It is especially helpful when translating long technical documents about 边缘推理 and model deployment."
+  },
+  {
+    "id": "yaml_config",
+    "domain": "developer",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["provider: qwen35", "chunkSize: 1500", "preserveFormatting: true"],
+    "text": "Example configuration:\n\n```yaml\nprovider: qwen35\nchunkSize: 1500\nconcurrency: 2\npreserveFormatting: true\n```\n\nUse lower concurrency when the provider returns rate-limit errors."
+  },
+  {
+    "id": "scientific_methods",
+    "domain": "research",
+    "sourceLang": "en",
+    "targetLang": "zh-CN",
+    "mustPreserve": ["ablation", "baseline", "Table 3"],
+    "text": "We report an ablation in Table 3 comparing the full training recipe with a baseline that removes trajectory resampling. The results show that data utilization contributes more to final accuracy than simply increasing the number of raw samples."
+  }
+]

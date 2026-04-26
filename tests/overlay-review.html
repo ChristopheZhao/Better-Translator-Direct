@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Better Translator Overlay Review</title>
+    <style>
+      body {
+        margin: 0;
+        background: #fafafa;
+        color: #202936;
+        font: 16px/1.62 Georgia, "Times New Roman", serif;
+      }
+
+      .page {
+        width: min(900px, calc(100% - 48px));
+        margin: 0 auto;
+        padding: 44px 0 120px;
+      }
+
+      h1 {
+        margin: 0 0 14px;
+        font: 700 32px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      .meta {
+        margin: 0 0 28px;
+        color: #647084;
+        font: 14px/1.4 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      p {
+        margin: 0 0 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <article class="page">
+      <h1>Dense Paper Page Local Review</h1>
+      <p class="meta">A Hugging Face-style text-heavy page for overlay layout checks.</p>
+      <p>Large language model translation overlays need to stay readable when the page itself is text-heavy. This local fixture keeps enough visible page text around the extension panel to check whether the overlay feels too cramped or blocks the document permanently.</p>
+      <p>Abstract. We introduce a browser utility that translates selected text directly through a user-owned model provider. A successful implementation should keep translated paragraphs readable, distinguish the extension UI from native page content, and offer controls that are obvious without overwhelming the page.</p>
+      <p>Method. The content script renders inside a shadow root and inserts source and translated text through textContent. This matters because arbitrary websites have their own CSS and markup, while selected text can contain punctuation, math, or pasted snippets from unknown sources.</p>
+      <p>Results. The overlay must support loading, success, partial failure, failure, minimized, and expanded reading states. Long translations should have a stable scroll area and a comfortable measure, especially on dense research pages.</p>
+      <p>Discussion. Small browser-extension interfaces are easy to ship as engineering panels. The release-quality version should still be compact, but it should use user-facing labels and leave enough room for actual reading.</p>
+      <p>Additional filler paragraph one. This text exists so the overlay can be reviewed against real page content rather than a blank page. The bottom-right corner should remain visually calm.</p>
+      <p>Additional filler paragraph two. The page continues behind the overlay, making it easier to see whether the minimized state frees the document for reading.</p>
+      <p>Additional filler paragraph three. A wide reading mode should expand the translated text area without looking like native article content.</p>
+    </article>
+
+    <script>
+      window.chrome = {
+        runtime: {
+          onMessage: {
+            addListener(listener) {
+              window.__betterTranslatorReviewListener = listener;
+            }
+          },
+          sendMessage() {
+            return {
+              catch() {}
+            };
+          }
+        }
+      };
+    </script>
+    <script src="../extension/src/content/content.js"></script>
+    <script>
+      const sourceText = [
+        "Source paragraph 1: This local review page simulates a dense paper page with a long abstract and related-work text.",
+        "Source paragraph 2: The overlay should not permanently block the page because it can be minimized and restored.",
+        "Source paragraph 3: The translated text should stay readable when it spans multiple sections."
+      ].join("\n\n");
+
+      const translatedText = Array.from({ length: 9 }, (_, index) => {
+        return `第 ${index + 1} 段译文：这是一段用于验证长文本阅读体验的中文译文。它包含较长的句子、术语说明和换行节奏，目的是确认 overlay 在内容密集页面上仍然保持清晰、可滚动，并且不会与页面主体文字重叠。Better Translator 应该保持清楚归属，同时给用户足够宽的阅读空间。`;
+      }).join("\n\n");
+
+      window.__betterTranslatorReviewListener({
+        type: "BT_TRANSLATION_STARTED",
+        sourceText
+      }, {}, () => {});
+
+      window.setTimeout(() => {
+        window.__betterTranslatorReviewListener({
+          type: "BT_TRANSLATION_RESULT",
+          result: {
+            text: translatedText,
+            chunkCount: 9,
+            cacheHits: 2,
+            partialFailureCount: 1,
+            targetLang: "zh-CN",
+            provider: {
+              label: "DeepSeek V4 Flash"
+            }
+          }
+        }, {}, () => {});
+      }, 250);
+    </script>
+  </body>
+</html>

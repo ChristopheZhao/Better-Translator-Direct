@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Better Translator Popup Review</title>
+    <link rel="stylesheet" href="../extension/src/popup/popup.css">
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header>
+        <p class="eyebrow">Better Translator</p>
+        <h1>选中文本翻译</h1>
+      </header>
+
+      <dl class="status-list">
+        <div>
+          <dt>翻译服务</dt>
+          <dd id="providerName">加载中</dd>
+        </div>
+        <div>
+          <dt>模型</dt>
+          <dd id="modelName">加载中</dd>
+        </div>
+        <div>
+          <dt>状态</dt>
+          <dd id="configuredState">加载中</dd>
+        </div>
+        <div>
+          <dt>目标语言</dt>
+          <dd id="targetLang">加载中</dd>
+        </div>
+      </dl>
+
+      <div class="actions">
+        <button id="translateSelection" type="button" class="primary">翻译选中</button>
+        <button id="refreshStatus" type="button" class="secondary">刷新</button>
+        <button id="openOptions" type="button" class="secondary">设置</button>
+      </div>
+
+      <p id="message" class="message" aria-live="polite"></p>
+    </main>
+
+    <script>
+      window.chrome = {
+        runtime: {
+          async sendMessage(message) {
+            if (message.type === "BT_GET_SETTINGS_SUMMARY") {
+              return {
+                ok: true,
+                summary: {
+                  targetLang: "zh-CN",
+                  activeProvider: {
+                    label: "腾讯混元翻译",
+                    model: "hunyuan-translation",
+                    configured: true
+                  }
+                }
+              };
+            }
+
+            if (message.type === "BT_TRANSLATE_ACTIVE_SELECTION") {
+              return {
+                ok: true,
+                result: {
+                  partialFailureCount: 0
+                }
+              };
+            }
+
+            return { ok: true };
+          }
+        }
+      };
+    </script>
+    <script type="module" src="../extension/src/popup/popup.js"></script>
+  </body>
+</html>

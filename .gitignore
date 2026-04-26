@@ -1,0 +1,10 @@
+.env
+.env.*
+*.key
+*.pem
+node_modules/
+dist/
+build/
+.DS_Store
+tests/.benchmark-cache/
+tests/benchmark-results/
