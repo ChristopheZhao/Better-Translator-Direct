@@ -9,6 +9,7 @@ For the Chinese project guide, see [README.zh-CN.md](README.zh-CN.md).
 - Benchmark guide: [docs/translation-benchmark.md](docs/translation-benchmark.md)
 - Benchmark script: [tests/translation-benchmark.mjs](tests/translation-benchmark.mjs)
 - Default benchmark dataset: [tests/translation-benchmark-dataset.json](tests/translation-benchmark-dataset.json)
+- Privacy policy: [PRIVACY.md](PRIVACY.md)
 
 ## Use in Chrome
 

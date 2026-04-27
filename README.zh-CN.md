@@ -77,6 +77,7 @@ HUNYUAN_SECRET_KEY=...
 
 ## 文档
 
+- 隐私政策：[PRIVACY.md](PRIVACY.md)
 - 翻译模型测评说明：[docs/translation-benchmark.md](docs/translation-benchmark.md)
 - 测评脚本：[tests/translation-benchmark.mjs](tests/translation-benchmark.mjs)
 - 默认测评数据集：[tests/translation-benchmark-dataset.json](tests/translation-benchmark-dataset.json)
